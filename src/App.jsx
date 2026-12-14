@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -21,6 +21,7 @@ function AnimatedRoutes() {
         <Route path="/services" element={<Services />} />
         <Route path="/websites" element={<Websites />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>
   )
@@ -28,13 +29,13 @@ function AnimatedRoutes() {
 
 export default function App() {
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ScrollToTop />
       <MouseSpotlight />
       <CustomCursor />
-      <div className="flex flex-col min-h-screen">
+      <div className="relative z-10 flex flex-col min-h-screen">
         <Navbar />
-        <main className="flex-1">
+        <main className="relative flex-1">
           <AnimatedRoutes />
         </main>
         <Footer />

@@ -5,7 +5,7 @@ export const teamMembers = [
   {
     label: "01 · FOUNDER",
     name: "Rathod Rahul",
-    role: "Founder & Content Creator",
+    role: "Founder",
     bio: "Leading Autofy AI in building digital products, AI-powered solutions, and modern web experiences while helping businesses grow their online presence and sharing insights with a community of 20K+ followers.",
     skills: ["Web Development", "AI Automation", "SaaS Products", "Content Creation"],
     socials: {

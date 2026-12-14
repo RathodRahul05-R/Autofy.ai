@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X, ArrowUpRight, Home, Briefcase, Globe, Info, Mail } from 'lucide-react'
 
 const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/services', label: 'Services' },
-  { to: '/websites', label: 'Websites' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/', label: 'Home', icon: Home },
+  { to: '/services', label: 'Services', icon: Briefcase },
+  { to: '/websites', label: 'Websites', icon: Globe },
+  { to: '/about', label: 'About', icon: Info },
+  { to: '/contact', label: 'Contact', icon: Mail },
 ]
 
 export default function Navbar() {
@@ -24,7 +24,15 @@ export default function Navbar() {
 
   useEffect(() => setMenuOpen(false), [location])
 
+  const activeIndex = Math.max(
+    0,
+    navLinks.findIndex((item) =>
+      item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to)
+    )
+  )
+
   return (
+    <>
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -40,17 +48,17 @@ export default function Navbar() {
         }`}
       >
         {/* Logo Section */}
-        <Link to="/" className="flex items-center gap-3.5 group">
+        <Link to="/" className="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
           <img
             src="/image.png"
             alt="Autofy.ai"
-            className="h-14 sm:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-11 sm:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
           />
-          <div>
-            <h1 className="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 leading-none mb-1">
+          <div className="min-w-0">
+            <h1 className="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-slate-900 leading-none mb-0.5 sm:mb-1 truncate">
               AUTOFY AI
             </h1>
-            <p className="text-xs text-slate-500 font-medium tracking-wide">
+            <p className="text-[11px] sm:text-xs text-slate-500 font-medium tracking-wide truncate">
               Web Development Agency
             </p>
           </div>
@@ -141,5 +149,60 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </motion.header>
+
+    {/* Mobile Floating 5-Page Bottom Navigation Dock */}
+    <nav
+      aria-label="Mobile Navigation"
+      className="md:hidden fixed bottom-3 left-2.5 right-2.5 z-50 flex justify-center pointer-events-none"
+    >
+      <div className="pointer-events-auto w-full max-w-md rounded-full bg-white/95 backdrop-blur-2xl border border-slate-200/85 shadow-[0_14px_40px_rgba(15,23,42,0.16)] px-2.5 pt-1.5 pb-2">
+        <div className="grid grid-cols-5 items-center relative">
+          {navLinks.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              className="relative flex flex-col items-center justify-center py-1.5 rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/50"
+            >
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="mobile-bottom-nav-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute -inset-y-1 inset-x-0.5 rounded-full bg-white border border-blue-200/85 shadow-[0_6px_20px_rgba(37,99,235,0.22)] -z-10"
+                    />
+                  )}
+                  <Icon
+                    className={`w-5 h-5 mb-1 transition-transform duration-200 ${
+                      isActive ? 'text-blue-600 scale-105' : 'text-slate-600'
+                    }`}
+                    strokeWidth={1.9}
+                  />
+                  <span
+                    className={`text-[10.5px] leading-none tracking-tight ${
+                      isActive ? 'font-bold text-blue-600' : 'font-medium text-slate-600'
+                    }`}
+                  >
+                    {label}
+                  </span>
+                </>
+              )}
+            </NavLink>
+          ))}
+        </div>
+
+        {/* Bottom Active Progress Line */}
+        <div className="mx-5 mt-1.5 h-[2.5px] bg-slate-200/75 rounded-full relative overflow-hidden">
+          <motion.div
+            className="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-teal-500"
+            initial={false}
+            animate={{ left: `${activeIndex * 20}%`, width: '20%' }}
+            transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+          />
+        </div>
+      </div>
+    </nav>
+    </>
   )
 }

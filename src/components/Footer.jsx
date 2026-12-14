@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/40 via-slate-400/30 to-transparent pointer-events-none" />
 
       {/* Main Footer */}
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-16 z-10">
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-28 md:py-16 z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="md:col-span-1">
@@ -70,6 +70,7 @@ export default function Footer() {
               {[
                 { to: '/', label: 'Home' },
                 { to: '/services', label: 'Services' },
+                { to: '/websites', label: 'Websites' },
                 { to: '/about', label: 'About' },
                 { to: '/contact', label: 'Contact' },
               ].map(l => (

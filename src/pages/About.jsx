@@ -2,12 +2,11 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, useInView, animate } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, Award, Users, Globe, Zap, Target, Eye,
+  ArrowRight, Award, Users, Globe, Zap,
   Lightbulb, Shield, ShieldCheck, TrendingUp, Heart, Sparkles, Handshake,
-  Star, Check, Linkedin, Instagram, Github, Bot, IndianRupee, Scan, LayoutGrid,
+  Star, Bot, IndianRupee, Scan, LayoutGrid,
   ChevronLeft, ChevronRight
 } from 'lucide-react'
-import { AnimatePresence } from 'framer-motion'
 import { teamMembers } from '../data/teamMembers'
 
 const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }
@@ -131,26 +130,26 @@ const heroStats = [
 
 function AboutHero() {
   return (
-    <section className="relative pt-36 pb-20 overflow-hidden bg-transparent">
+    <section className="relative pt-32 sm:pt-36 pb-14 sm:pb-20 overflow-hidden bg-transparent">
       {/* Background Glow Effects */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute top-0 right-1/4 w-[550px] h-[550px] rounded-full bg-teal-50/70 blur-3xl animate-pulse" />
-        <div className="absolute bottom-10 left-1/4 w-[450px] h-[450px] rounded-full bg-indigo-50/70 blur-3xl animate-pulse" style={{ animationDuration: '4s' }} />
+        <div className="absolute top-0 right-1/4 w-[320px] sm:w-[550px] h-[320px] sm:h-[550px] rounded-full bg-teal-50/70 blur-3xl animate-pulse" />
+        <div className="absolute bottom-10 left-1/4 w-[280px] sm:w-[450px] h-[280px] sm:h-[450px] rounded-full bg-indigo-50/70 blur-3xl animate-pulse" style={{ animationDuration: '4s' }} />
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Header Title & Subtitle */}
         <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <span className="inline-block px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-700 font-semibold text-xs tracking-wider uppercase mb-5 shadow-2xs">
             ABOUT AUTOFY.AI
           </span>
           
-          <h1 className="font-display font-extrabold text-slate-900 leading-tight mb-5" style={{ fontSize: 'clamp(36px, 5.5vw, 62px)' }}>
+          <h1 className="font-display font-extrabold text-slate-900 leading-tight mb-5" style={{ fontSize: 'clamp(30px, 5.5vw, 62px)' }}>
             We Solve <span className="bg-gradient-to-r from-teal-500 via-indigo-500 to-purple-600 bg-clip-text text-transparent">Business Problems.</span>
           </h1>
 
-          <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto font-light mb-14">
-            Whether you're a small business in India or a growing global brand — we build custom websites, AI automations, and digital tools that actually bring you more customers and save you time.
+          <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-3xl mx-auto font-normal mb-14">
+            Whether you're a small business in India or a growing global brand — we build custom websites, AI automations, and digital tools that actually <span className="text-mark">bring you more customers and save you time</span>.
           </p>
         </motion.div>
 
@@ -202,7 +201,7 @@ function AboutHero() {
         </div>
 
         {/* 4 Stats Cards Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
           {heroStats.map((s, idx) => {
             const Icon = s.icon
             return (
@@ -212,7 +211,7 @@ function AboutHero() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4, delay: 0.35 + idx * 0.08 }}
                 whileHover={{ y: -8, scale: 1.04, transition: { duration: 0.25, ease: 'easeOut' } }}
-                className={`group bg-white/90 backdrop-blur-xl border border-slate-200/80 ${s.hoverBorder} rounded-[22px] p-6 text-center shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer`}
+                className={`group bg-white/90 backdrop-blur-xl border border-slate-200/80 ${s.hoverBorder} rounded-[20px] sm:rounded-[22px] p-4 sm:p-6 text-center shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer`}
               >
                 <div className={`w-12 h-12 rounded-2xl ${s.bg} flex items-center justify-center mx-auto mb-3 shadow-2xs group-hover:scale-115 group-hover:-translate-y-1 transition-all duration-300`}>
                   <Icon className={`w-5.5 h-5.5 ${s.color}`} />
@@ -224,69 +223,6 @@ function AboutHero() {
               </motion.div>
             )
           })}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function MissionVision() {
-  return (
-    <section className="py-24 bg-transparent border-y border-slate-100 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-teal-50/60 blur-3xl -z-10" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-indigo-50/60 blur-3xl -z-10" />
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <span className="text-teal-600 font-semibold text-xs tracking-wider uppercase mb-3 block">Purpose & Direction</span>
-          <h2 className="font-display font-bold text-4xl text-slate-900">Our Mission & <span className="gradient-text">Vision</span></h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="group bg-white border border-slate-100 rounded-3xl p-8 shadow-sm hover:shadow-md transition-all relative overflow-hidden"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1 rounded-t-3xl bg-gradient-to-r from-teal-400 to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center mb-6 shadow-lg shadow-teal-200/40">
-              <Target className="w-7 h-7 text-white" />
-            </div>
-            <h3 className="font-display font-bold text-2xl text-slate-900 mb-4">Our Mission</h3>
-            <p className="text-slate-500 leading-relaxed text-sm mb-5">
-              To democratize access to world-class digital engineering — giving businesses of every size the tools, technology, and automation they need to compete at the highest level.
-            </p>
-            <ul className="space-y-2">
-              {['Build with business metrics in mind', 'Deliver premium quality at fair pricing', 'Create lasting client partnerships'].map(p => (
-                <li key={p} className="flex items-center gap-2 text-xs text-slate-600">
-                  <Check className="w-3.5 h-3.5 text-teal-500 shrink-0" />{p}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="group bg-white border border-slate-100 rounded-3xl p-8 shadow-sm hover:shadow-md transition-all relative overflow-hidden"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1 rounded-t-3xl bg-gradient-to-r from-indigo-400 to-violet-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center mb-6 shadow-lg shadow-indigo-200/40">
-              <Eye className="w-7 h-7 text-white" />
-            </div>
-            <h3 className="font-display font-bold text-2xl text-slate-900 mb-4">Our Vision</h3>
-            <p className="text-slate-500 leading-relaxed text-sm mb-5">
-              To become a trusted global technology partner known for innovation, excellence, and transforming ambitious ideas into impactful digital experiences that drive real-world outcomes.
-            </p>
-            <ul className="space-y-2">
-              {['Global reach, local understanding', 'AI-first engineering by default', 'Trusted by 100+ businesses by 2026'].map(p => (
-                <li key={p} className="flex items-center gap-2 text-xs text-slate-600">
-                  <Check className="w-3.5 h-3.5 text-indigo-500 shrink-0" />{p}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
         </div>
       </div>
     </section>
@@ -323,9 +259,9 @@ function WhyChooseUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-slate-500 mt-3 text-base max-w-xl mx-auto font-light"
+            className="text-slate-600 mt-3 text-base max-w-xl mx-auto font-normal"
           >
-            Four core pillars that set us apart and make us your dedicated long-term technology partner.
+            Four core pillars that set us apart and make us your <span className="text-mark">dedicated long-term technology partner</span>.
           </motion.p>
         </div>
 
@@ -375,9 +311,29 @@ function WhyChooseUs() {
 
 function TeamSection() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const socialIcons = { linkedin: Linkedin, instagram: Instagram, github: Github }
+  const [isPaused, setIsPaused] = useState(false)
+  const carouselRef = useRef(null)
+  const [containerWidth, setContainerWidth] = useState(1120)
 
   const count = teamMembers.length
+
+  useEffect(() => {
+    const el = carouselRef.current
+    if (!el) return
+    const updateWidth = () => setContainerWidth(el.clientWidth || 1120)
+    updateWidth()
+    const observer = new ResizeObserver(updateWidth)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (isPaused) return
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count)
+    }, 3000)
+    return () => clearInterval(timer)
+  }, [isPaused, count])
 
   const nextSlide = () => {
     setActiveIndex((prev) => (prev + 1) % count)
@@ -387,20 +343,38 @@ function TeamSection() {
     setActiveIndex((prev) => (prev - 1 + count) % count)
   }
 
-  const activeMember = teamMembers[activeIndex]
+  const isMobile = containerWidth < 640
+  const isTablet = containerWidth >= 640 && containerWidth < 980
+
+  const centerW = isMobile
+    ? Math.max(260, Math.min(360, containerWidth - 12))
+    : isTablet
+      ? Math.min(480, Math.round(containerWidth * 0.56))
+      : Math.min(580, Math.round(containerWidth * 0.5))
+  const centerH = isMobile ? 410 : isTablet ? 310 : 345
+
+  const innerW = isMobile ? 0 : isTablet ? 132 : 168
+  const innerH = isMobile ? 0 : isTablet ? 215 : 265
+  const outerW = containerWidth >= 980 ? 102 : 0
+  const outerH = containerWidth >= 980 ? 185 : 0
+
+  const gap1 = isTablet ? 14 : 18
+  const gap2 = 14
+  const xInner = centerW / 2 + gap1 + innerW / 2
+  const xOuter = centerW / 2 + gap1 + innerW + gap2 + outerW / 2
 
   return (
-    <section className="py-28 bg-transparent relative overflow-hidden">
+    <section className="pt-14 pb-16 sm:py-20 bg-transparent relative overflow-hidden">
       {/* Huge Decorative Background Watermark Text Floating Upward Above Header */}
-      <div className="absolute -top-2 sm:-top-4 md:-top-6 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0 w-full text-center overflow-hidden">
-        <span className="font-display font-black text-6xl sm:text-8xl md:text-[140px] bg-gradient-to-b from-purple-700/55 via-purple-600/25 to-transparent bg-clip-text text-transparent tracking-[0.18em] uppercase block leading-none">
+      <div className="absolute top-3 sm:-top-2 md:-top-4 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0 w-full text-center overflow-hidden px-2">
+        <span className="font-display font-black whitespace-nowrap sm:text-8xl md:text-[140px] bg-gradient-to-b from-purple-700/60 via-purple-600/25 to-transparent bg-clip-text text-transparent tracking-[0.12em] sm:tracking-[0.18em] uppercase block leading-none" style={{ fontSize: 'clamp(36px, 11vw, 140px)' }}>
           OUR TEAM
         </span>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header — Autofy colors preserved */}
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <motion.span
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -414,218 +388,183 @@ function TeamSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-display font-extrabold text-3xl md:text-5xl text-slate-900 leading-tight mb-3"
+            className="font-display font-extrabold text-3xl md:text-5xl text-slate-900 leading-tight"
           >
             Meet the <span className="gradient-text">Founders & Leaders</span>
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-slate-500 text-sm md:text-base font-light leading-relaxed"
-          >
-            Click or use arrows to navigate through our engineering & creative leadership team.
-          </motion.p>
         </div>
 
-        {/* 3D Coverflow Card Carousel */}
-        <div className="relative h-[340px] sm:h-[400px] md:h-[440px] flex items-center justify-center mb-10 overflow-visible">
-          {/* Navigation Prev Button */}
-          <button
-            onClick={prevSlide}
-            aria-label="Previous Team Member"
-            className="absolute left-2 sm:left-6 md:left-12 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-purple-600/90 hover:bg-purple-700 text-white flex items-center justify-center shadow-lg shadow-purple-500/20 hover:scale-110 active:scale-95 transition-all duration-300 backdrop-blur-md"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
+        {/* Auto-Scrolling Stepped Team Showcase */}
+        <div
+          ref={carouselRef}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="relative w-full flex items-center justify-center overflow-visible"
+          style={{ height: `${centerH + 24}px` }}
+        >
+          {teamMembers.map((member, idx) => {
+            let offset = idx - activeIndex
+            if (offset < -Math.floor(count / 2)) offset += count
+            if (offset > Math.floor(count / 2)) offset -= count
 
-          {/* Cards Stack Container */}
-          <div className="relative w-full max-w-5xl h-full flex items-center justify-center">
-            {teamMembers.map((member, idx) => {
-              // Calculate relative offset from active index for circular looping
-              let offset = idx - activeIndex
-              if (offset < -Math.floor(count / 2)) offset += count
-              if (offset > Math.floor(count / 2)) offset -= count
+            const isActive = offset === 0
 
-              const isActive = offset === 0
+            let x = 0
+            let width = centerW
+            let height = centerH
+            let opacity = 1
+            let zIndex = 30
 
-              // Dynamic 3D transform properties for 5 cards ribbon
-              let translateX = '0%'
-              let scale = 1
-              let opacity = 1
-              let zIndex = 30
-              let filter = 'grayscale(0%)'
+            if (offset === -1 || offset === 1) {
+              x = offset * xInner
+              width = innerW || 120
+              height = innerH || 200
+              opacity = isMobile ? 0 : 0.92
+              zIndex = 20
+            } else if (offset === -2 || offset === 2) {
+              x = offset < 0 ? -xOuter : xOuter
+              width = outerW || 90
+              height = outerH || 160
+              opacity = outerW > 0 ? 0.78 : 0
+              zIndex = 10
+            } else if (!isActive) {
+              x = offset < 0 ? -xOuter - 80 : xOuter + 80
+              width = 80
+              height = 140
+              opacity = 0
+              zIndex = 0
+            }
 
-              if (offset === -1) {
-                translateX = '-42%'
-                scale = 0.88
-                opacity = 0.85
-                zIndex = 20
-                filter = 'grayscale(100%)'
-              } else if (offset === 1) {
-                translateX = '42%'
-                scale = 0.88
-                opacity = 0.85
-                zIndex = 20
-                filter = 'grayscale(100%)'
-              } else if (offset === -2) {
-                translateX = '-78%'
-                scale = 0.72
-                opacity = 0.55
-                zIndex = 10
-                filter = 'grayscale(100%)'
-              } else if (offset === 2) {
-                translateX = '78%'
-                scale = 0.72
-                opacity = 0.55
-                zIndex = 10
-                filter = 'grayscale(100%)'
-              } else if (Math.abs(offset) > 2) {
-                translateX = offset < 0 ? '-95%' : '95%'
-                scale = 0.5
-                opacity = 0
-                zIndex = 0
-                filter = 'grayscale(100%)'
-              }
+            return (
+              <motion.div
+                key={member.name}
+                onClick={() => setActiveIndex(idx)}
+                initial={false}
+                animate={{
+                  x,
+                  width,
+                  height,
+                  opacity,
+                  zIndex,
+                }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 240,
+                  damping: 26,
+                  mass: 0.9,
+                }}
+                className={`group absolute rounded-3xl overflow-hidden bg-white ${
+                  isActive
+                    ? 'border border-slate-200/90 shadow-[0_24px_60px_rgba(15,23,42,0.14)] ring-1 ring-indigo-100/70 cursor-default'
+                    : 'border-4 border-white shadow-[0_12px_30px_rgba(15,23,42,0.10)] ring-1 ring-slate-200/70 hover:ring-indigo-300 hover:shadow-[0_18px_38px_rgba(79,70,229,0.18)] cursor-pointer transition-shadow duration-300'
+                }`}
+                style={{
+                  pointerEvents: opacity === 0 ? 'none' : 'auto',
+                }}
+              >
+                {isActive ? (
+                  <div className={`w-full h-full flex ${isMobile ? 'flex-col-reverse' : 'flex-row'}`}>
+                    {/* Compact Left Info Column */}
+                    <div
+                      className={`${
+                        isMobile ? 'w-full p-5 flex-1' : 'w-[48%] p-6 md:p-7 h-full'
+                      } flex flex-col justify-between bg-white text-left`}
+                    >
+                      <div>
+                        <h3 className="font-display font-bold text-xl md:text-[26px] text-slate-900 leading-tight mb-1">
+                          {member.name}
+                        </h3>
+                        <p className="text-slate-500 italic text-xs md:text-sm font-medium leading-snug">
+                          {member.role}
+                        </p>
+                      </div>
 
-              return (
-                <motion.div
+                      <div className="flex flex-wrap items-center gap-1.5 pt-3">
+                        <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200/70 whitespace-nowrap">
+                          Autofy AI
+                        </span>
+                        {member.skills?.[0] && (
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200/80 whitespace-nowrap">
+                            {member.skills[0]}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Right Portrait Column */}
+                    <div
+                      className={`${
+                        isMobile ? 'w-full h-52' : 'w-[52%] h-full'
+                      } relative overflow-hidden bg-slate-100`}
+                    >
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover"
+                        style={{
+                          objectPosition: member.objectPosition || 'center top',
+                          transform: member.scale ? `scale(${member.scale})` : undefined,
+                          transformOrigin: member.transformOrigin || 'center center',
+                        }}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="w-full h-full relative overflow-hidden bg-slate-100 rounded-2xl">
+                    <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover"
+                        style={{
+                          objectPosition: member.objectPosition || 'center top',
+                          transform: member.scale ? `scale(${member.scale})` : undefined,
+                          transformOrigin: member.transformOrigin || 'center center',
+                        }}
+                      />
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent opacity-60 group-hover:opacity-25 transition-opacity duration-300 pointer-events-none" />
+                  </div>
+                )}
+              </motion.div>
+            )
+          })}
+        </div>
+
+        {/* Attractive Frosted Navigation Dock */}
+        <div className="flex justify-center mt-5">
+          <div className="inline-flex items-center gap-3 px-2.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-[0_10px_30px_rgba(79,70,229,0.10)]">
+            <button
+              onClick={prevSlide}
+              aria-label="Previous Team Member"
+              className="w-9 h-9 rounded-full bg-gradient-to-br from-teal-50 to-indigo-50 border border-indigo-200/80 text-indigo-700 hover:from-teal-500 hover:to-indigo-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-indigo-500/25 hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-250 cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-1.5 px-1">
+              {teamMembers.map((member, idx) => (
+                <button
                   key={member.name}
                   onClick={() => setActiveIndex(idx)}
-                  animate={{
-                    x: translateX,
-                    scale: isActive ? 1.05 : scale,
-                    opacity: opacity,
-                    zIndex: zIndex,
-                  }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 300,
-                    damping: 28,
-                  }}
-                  className={`absolute w-[220px] sm:w-[280px] md:w-[320px] h-[290px] sm:h-[360px] md:h-[400px] rounded-[28px] overflow-hidden cursor-pointer border-4 transition-all duration-300 ${
-                    isActive
-                      ? 'border-white shadow-[0_20px_50px_rgba(99,102,241,0.3)] shadow-indigo-500/20 ring-2 ring-indigo-400/40'
-                      : 'border-slate-200/60 shadow-md hover:opacity-90'
+                  aria-label={`View ${member.name}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeIndex
+                      ? 'w-8 bg-gradient-to-r from-teal-500 via-indigo-500 to-purple-500 shadow-xs'
+                      : 'w-2 bg-slate-200 hover:bg-indigo-300'
                   }`}
-                  style={{ filter }}
-                >
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover transition-transform duration-500"
-                    style={{
-                      objectPosition: member.objectPosition || 'center top',
-                      transform: member.scale ? `scale(${member.scale})` : undefined,
-                      transformOrigin: member.transformOrigin || 'center center',
-                    }}
-                  />
-                  {/* Subtle Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-80" />
-                </motion.div>
-              )
-            })}
-          </div>
-
-          {/* Navigation Next Button */}
-          <button
-            onClick={nextSlide}
-            aria-label="Next Team Member"
-            className="absolute right-2 sm:right-6 md:right-12 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-slate-900/90 hover:bg-slate-950 text-white flex items-center justify-center shadow-lg shadow-slate-900/20 hover:scale-110 active:scale-95 transition-all duration-300 backdrop-blur-md"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-        </div>
-
-        {/* Active Member Details Card */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeMember.name}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35 }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            {/* Active Member Title & Lines */}
-            <div className="flex items-center justify-center gap-4 mb-2">
-              <div className="h-0.5 w-12 sm:w-20 bg-gradient-to-r from-transparent via-purple-500 to-indigo-500 rounded-full" />
-              <h3 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight flex items-center gap-2">
-                <span className="text-purple-700">{activeMember.name.split(' ')[0]}</span>
-                <span className="text-indigo-600">
-                  {activeMember.name.split(' ').slice(1).join(' ')}
-                </span>
-              </h3>
-              <div className="h-0.5 w-12 sm:w-20 bg-gradient-to-l from-transparent via-purple-500 to-indigo-500 rounded-full" />
-            </div>
-
-            {/* Subtitle / Role */}
-            <p className="text-slate-400 font-bold text-xs sm:text-sm tracking-[0.25em] uppercase mb-4">
-              {activeMember.role}
-            </p>
-
-            {/* Bio Paragraph */}
-            <p className="text-slate-600 text-sm md:text-base leading-relaxed font-light mb-6 max-w-2xl mx-auto">
-              {activeMember.bio}
-            </p>
-
-            {/* Animated & Interactive Focus Skill Tags (Single Line Row) */}
-            <div className="flex items-center justify-center gap-2 sm:gap-2.5 mb-7 max-w-4xl mx-auto overflow-x-auto whitespace-nowrap scrollbar-none py-1 px-2">
-              {activeMember.skills.map((s, idx) => (
-                <motion.span
-                  key={s}
-                  initial={{ opacity: 0, scale: 0.85, y: 10 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ scale: 1.06, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-indigo-950 bg-white/90 border border-indigo-200/80 shadow-2xs hover:border-purple-400 hover:bg-gradient-to-r hover:from-purple-50 hover:via-indigo-50 hover:to-teal-50 hover:shadow-md hover:shadow-purple-500/15 transition-all duration-300 backdrop-blur-md cursor-pointer group shrink-0"
-                >
-                  <Sparkles className="w-3 h-3 text-purple-500 group-hover:text-indigo-600 transition-colors group-hover:rotate-12 duration-300 shrink-0" />
-                  <span className="whitespace-nowrap">{s}</span>
-                </motion.span>
+                />
               ))}
             </div>
 
-            {/* Social Links */}
-            <div className="flex justify-center gap-3">
-              {Object.entries(activeMember.socials || {}).map(([key, url], idx) => {
-                const Icon = socialIcons[key]
-                return Icon && url ? (
-                  <motion.a
-                    key={key}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: 0.25 + idx * 0.08 }}
-                    whileHover={{ scale: 1.15, y: -3, rotate: idx % 2 === 0 ? 4 : -4 }}
-                    whileTap={{ scale: 0.9 }}
-                    className="w-10 h-10 rounded-2xl bg-white border border-slate-200/90 text-slate-600 hover:text-purple-600 hover:border-purple-300 hover:shadow-lg hover:shadow-purple-500/20 flex items-center justify-center transition-all duration-300 shadow-2xs"
-                  >
-                    <Icon className="w-4.5 h-4.5" />
-                  </motion.a>
-                ) : null
-              })}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Carousel Indicators / Dots */}
-        <div className="flex justify-center items-center gap-2 mt-8">
-          {teamMembers.map((_, idx) => (
             <button
-              key={idx}
-              onClick={() => setActiveIndex(idx)}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                idx === activeIndex
-                  ? 'w-8 bg-purple-600 shadow-xs'
-                  : 'w-2.5 bg-slate-200 hover:bg-slate-400'
-              }`}
-            />
-          ))}
+              onClick={nextSlide}
+              aria-label="Next Team Member"
+              className="w-9 h-9 rounded-full bg-gradient-to-br from-teal-50 to-indigo-50 border border-indigo-200/80 text-indigo-700 hover:from-teal-500 hover:to-indigo-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-indigo-500/25 hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-250 cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -652,9 +591,8 @@ function AboutCTA() {
 
 export default function About() {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="relative overflow-x-clip">
       <AboutHero />
-      <MissionVision />
       <WhyChooseUs />
       <TeamSection />
     </motion.div>

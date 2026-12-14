@@ -25,7 +25,7 @@ export default function MouseSpotlight() {
 
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-20 transition-opacity duration-500 ${
+      className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 ${
         isHovered ? 'opacity-100' : 'opacity-0'
       }`}
       style={{
